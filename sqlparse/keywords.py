@@ -200,7 +200,9 @@ SQL_REGEX = [
     # JSON operators
     (r'(\->>?|#>>?|@>|<@|\?\|?|\?&|\-|#\-)', tokens.Operator),
     (r'[<>=~!]+', tokens.Operator.Comparison),
-    (r'[+/@#%^&|^-]+', tokens.Operator),
+    # A '-' must not swallow a following '-' that starts a comment,
+    # e.g. the '--' in 'a ||-- comment' (issue 722).
+    (r'([+/@#%^&|^]|-(?!-))+', tokens.Operator),
 ]
 
 KEYWORDS = {
