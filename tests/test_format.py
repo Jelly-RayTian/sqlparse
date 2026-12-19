@@ -67,6 +67,10 @@ class TestFormat:
         sql = '--A;\n--B;'
         res = ''
         assert res == sqlparse.format(sql, strip_comments=True)
+        # issue 722: operator directly before a comment
+        sql = 'select a ||-- comment\nfrom foo'
+        res = sqlparse.format(sql, strip_comments=True)
+        assert res == 'select a ||\nfrom foo'
 
     def test_strip_comments_invalid_option(self):
         sql = 'select-- foo\nfrom -- bar\nwhere'
